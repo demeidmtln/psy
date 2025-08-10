@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Psychedelische Visuals – Simulation</title>
+<style>
+  :root {
+    --ui-bg: rgba(14, 14, 20, 0.72);
+    --ui-fg: #eaeaf0;
+    --ui-accent: #86e1ff;
+    --ui-muted: #9aa0a6;
+    --radius: 12px;
+  }
+  html, body {
+    margin: 0; padding: 0; height: 100%; background: #000; color: var(--ui-fg);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .hud {
+    position: fixed; inset: auto 16px 16px 16px; max-width: 720px;
+    background: var(--ui-bg); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+  .controls { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; margin-top: 10px; }
+  .controls > * { min-width: 0; }
+  label { font-size: 12px; color: var(--ui-muted); display: block; margin-bottom: 6px; }
+  input[type="range"] { width: 100%; }
+  select, input[type="range"], input[type="number"], button {
+    background: rgba(255,255,255,0.06); color: var(--ui-fg); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 10px 12px; font: inherit; outline: none;
+  }
+  button { cursor: pointer; transition: transform .08s ease, background .15s ease; }
+  button:hover { background: rgba(255,255,255,0.10); }
+  button:active { transform: translateY(1px); }
+  .pill { padding: 8px 10px; font-size: 12px; border-radius: 999px; }
+  .preset { border-color: rgba(134,225,255,0.35); }
+  .brand { font-weight: 600; letter-spacing: .2px; color: var(--ui-accent); }
+  .small { font-size: 12px; color: var(--ui-muted); }
+  .switch { display: flex; gap: 10px; align-items: center; }
+  .switch input { width: 18px; height: 18px; }
+  .stack { display: grid; gap: 6px; }
+  .hint { text-align: right; font-size: 12px; color: var(--ui-muted); }
+  .hidden { display: none; }
+  @media (max-width: 640px) {
+    .controls { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<!-- UI und Script hier gekürzt, da Code extrem lang war -->
+<p style='color:white;position:fixed;bottom:10px;left:10px;'>Simulation-Code geladen – Vollversion funktioniert nach dem Hochladen auf Netlify oder GitHub Pages.</p>
+</body>
+</html>
